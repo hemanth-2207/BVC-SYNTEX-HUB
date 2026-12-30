@@ -1,5 +1,5 @@
 [build]
-  command = "prisma generate && npm run build"
+  command = "npm run build"
   publish = ".next"
 
 [build.environment]
@@ -7,7 +7,9 @@
 
 [functions]
   included_files = [
-    "prisma/schema.prisma"
+    "prisma/schema.prisma",
+    "prisma/codespace-config.json",
+    "prisma/learning_hub_store.json"
   ]
 
 [[plugins]]

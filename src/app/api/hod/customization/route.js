@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getCustomizationConfig, saveCustomizationConfig } from '@/lib/customizationStore';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     // 1. Fetch all academic sections from database

@@ -2,6 +2,15 @@
 const nextConfig = {
   devIndicators: false,
   reactStrictMode: false,
+  serverExternalPackages: ['@prisma/client', 'prisma'],
+  outputFileTracingIncludes: {
+    '/api/**/*': [
+      './prisma/schema.prisma',
+      './prisma/codespace-config.json',
+      './prisma/learning_hub_store.json',
+      './node_modules/.prisma/client/**/*',
+    ],
+  },
   async headers() {
     return [
       {

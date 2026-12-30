@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { parseRegistrationNumber } from '@/lib/studentParser';
 
+export const dynamic = 'force-dynamic';
+
 // In-memory micro-cache for user profile responses (TTL 3 seconds)
 const userProfileCache = new Map();
 const CACHE_TTL_MS = 3000;

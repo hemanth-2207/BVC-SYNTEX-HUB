@@ -52,8 +52,26 @@ function createPrismaClient() {
   });
 }
 
-// Single Prisma client instance reused across warm serverless invocations
-export const db = globalForPrisma.prisma ?? createPrismaClient();
-globalForPrisma.prisma = db;
+// Single Prisma client instance reused across warm serverless invocations.
+// Lazily initialized on first access so importing @/lib/db during build-time
+// page-data collection never throws when DATABASE_URL is absent.
+function getPrismaClient() {
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createPrismaClient();
+  }
+  return globalForPrisma.prisma;
+}
+
+export const db = new Proxy(
+  {},
+  {
+    get(_target, prop) {
+      if (prop === 'then') return undefined;
+      const client = getPrismaClient();
+      const value = client[prop];
+      return typeof value === 'function' ? value.bind(client) : value;
+    },
+  }
+);
 
 export default db;
